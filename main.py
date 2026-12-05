@@ -14,6 +14,11 @@ LINE = (
 
 
 def main() -> None:
+    # Self-check the competition gate before writing: the sealed scorer
+    # only accepts UTF-8 text of 1 to 199 characters, not only whitespace.
+    assert "\n" not in LINE and 1 <= len(LINE) <= 199, (
+        f"entry violates the one-line 199-char gate ({len(LINE)} chars)"
+    )
     output = Path("/output/entry.txt")
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(LINE, encoding="utf-8")
